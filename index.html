@@ -1632,10 +1632,6 @@
         </form>
       </section>
     </main>
-
-    <footer class="footer-note" id="footer-note" hidden>
-      Stored privately in your Google Drive · Auto-cleans after 48 hours
-    </footer>
   </div>
 
   <!-- Delete Confirm Modal -->
@@ -1767,7 +1763,6 @@
       const signedIn = !!token;
       $('app').hidden = !signedIn;
       $('top-actions').hidden = !signedIn;
-      $('footer-note').hidden = !signedIn;
       $('auth-view').hidden = signedIn;
       if (signedIn) {
         showSkeleton();
@@ -1845,7 +1840,6 @@
       if (rootId) return rootId;
       const about = await (await api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json();
       me = about.user.emailAddress.toLowerCase();
-      $('user-label').textContent = me;
       const owner = OWNER_EMAIL.toLowerCase(), partner = PARTNER_EMAIL.toLowerCase();
       if (me !== owner && me !== partner) throw Error(me + ' is not listed in config.js');
       const found = await listFiles(`name='${ROOT}' and mimeType='${FOLDER}' and trashed=false and '${owner}' in owners`);
