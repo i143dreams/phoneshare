@@ -1190,6 +1190,298 @@
       color: #fff;
     }
 
+    /* Primary App Tabs (Files / Notes) */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .main-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+
+    .main-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .tab-badge { color: var(--accent); }
+    }
+
+    /* Notes Chat View (WhatsApp-style) */
+    #app {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #notes-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .chat-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .chat-feed {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 260px;
+      padding: 12px 10px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: calc(100dvh - 280px);
+    }
+
+    .chat-date {
+      align-self: center;
+      margin: 8px 0 4px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bubble-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .bubble-row.sent { justify-content: flex-end; }
+    .bubble-row.recv { justify-content: flex-start; }
+
+    .bubble {
+      position: relative;
+      max-width: 84%;
+      min-width: 88px;
+      padding: 9px 12px 7px;
+      border-radius: 15px;
+      box-shadow: var(--shadow-sm);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .bubble-row.sent .bubble {
+      background: #dcf8c6;
+      color: #111b21;
+      border-top-right-radius: 4px;
+    }
+
+    .bubble-row.recv .bubble {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bubble-row.sent .bubble {
+        background: #005c4b;
+        color: #e9edef;
+      }
+      .bubble-row.recv .bubble {
+        background: #1f2c34;
+        color: #e9edef;
+        border-color: rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    .bubble-text {
+      font-size: 14.5px;
+      line-height: 1.42;
+      white-space: pre-wrap;
+    }
+
+    .bubble-text a {
+      color: #027eb5;
+      text-decoration: underline;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bubble-text a { color: #53bdeb; }
+    }
+
+    .bubble-text.loading {
+      opacity: 0.6;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    .bubble-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .bubble-time {
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.62;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .bubble-act {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.52;
+      padding: 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.14s var(--ease), background 0.14s var(--ease);
+    }
+
+    .bubble-act:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bubble-act:hover { background: rgba(255, 255, 255, 0.12); }
+    }
+
+    .bubble-act.del:hover {
+      color: var(--danger);
+      opacity: 1;
+    }
+
+    .chat-composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      position: sticky;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .chat-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 8px 15px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+
+    .chat-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .chat-input {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.38;
+      resize: none;
+      max-height: 120px;
+      padding: 0;
+    }
+
+    .chat-input::placeholder { color: var(--ink-muted); }
+
+    .chat-send {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-accent);
+      transition: transform 0.12s var(--ease), background 0.15s var(--ease);
+    }
+
+    .chat-send:hover { background: var(--accent-hover); }
+    .chat-send:active { transform: scale(0.93); }
+    .chat-send:disabled { opacity: 0.5; cursor: wait; }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .chat-empty strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
     .footer-note {
       margin-top: auto;
       padding-top: 26px;
@@ -1273,26 +1565,18 @@
 
     <!-- Main App View -->
     <main id="app" hidden>
-      <label class="send-card" id="dropzone">
-        <div class="send-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
-          </svg>
-        </div>
-        <div class="send-copy">
-          <div class="send-title" id="send-title">Send files</div>
-          <div class="send-sub" id="send-sub">Tap to pick · auto-deletes in 48h</div>
-        </div>
-        <input id="pick" type="file" multiple>
-        <div class="send-progress" id="progress"><div class="send-progress-fill" id="progress-fill"></div></div>
-      </label>
-
-      <form class="note-bar" id="note-form" autocomplete="off">
-        <input class="note-input" id="note-input" type="text" placeholder="Paste a link, OTP, or quick note…" aria-label="Send a link or quick note">
-        <button class="note-send" id="note-send" type="submit">Send note</button>
-      </form>
+      <nav class="main-tabs" role="tablist" aria-label="Share mode">
+        <button class="main-tab active" id="tab-files" type="button" role="tab" aria-selected="true" aria-controls="files-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Files
+          <span class="tab-badge" id="badge-files" hidden>0</span>
+        </button>
+        <button class="main-tab" id="tab-notes" type="button" role="tab" aria-selected="false" aria-controls="notes-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Notes
+          <span class="tab-badge" id="badge-notes" hidden>0</span>
+        </button>
+      </nav>
 
       <div class="status-bar">
         <span class="status-msg" id="status" aria-live="polite"></span>
@@ -1302,13 +1586,51 @@
         </span>
       </div>
 
-      <div class="filters" id="filters" hidden role="tablist" aria-label="Filter files">
-        <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count" id="count-all">0</span></button>
-        <button class="filter-btn" type="button" data-filter="recv" role="tab" aria-selected="false">Received <span class="filter-count" id="count-recv">0</span></button>
-        <button class="filter-btn" type="button" data-filter="sent" role="tab" aria-selected="false">Sent <span class="filter-count" id="count-sent">0</span></button>
-      </div>
+      <!-- Files Tab Panel -->
+      <section id="files-panel" role="tabpanel" aria-labelledby="tab-files">
+        <label class="send-card" id="dropzone">
+          <div class="send-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="send-copy">
+            <div class="send-title" id="send-title">Send files</div>
+            <div class="send-sub" id="send-sub">Tap to pick · auto-deletes in 48h</div>
+          </div>
+          <input id="pick" type="file" multiple>
+          <div class="send-progress" id="progress"><div class="send-progress-fill" id="progress-fill"></div></div>
+        </label>
 
-      <div id="list"></div>
+        <div class="filters" id="filters" hidden role="tablist" aria-label="Filter files">
+          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count" id="count-all">0</span></button>
+          <button class="filter-btn" type="button" data-filter="recv" role="tab" aria-selected="false">Received <span class="filter-count" id="count-recv">0</span></button>
+          <button class="filter-btn" type="button" data-filter="sent" role="tab" aria-selected="false">Sent <span class="filter-count" id="count-sent">0</span></button>
+        </div>
+
+        <div id="list"></div>
+      </section>
+
+      <!-- Notes Chat Tab Panel -->
+      <section id="notes-panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <div class="chat-toolbar">
+          <span id="notes-count-label">Messages · 48h</span>
+          <button class="delete-all-btn" id="delete-all-notes" type="button" hidden>Clear notes</button>
+        </div>
+        <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+        <form class="chat-composer" id="note-form" autocomplete="off">
+          <div class="chat-input-wrap">
+            <textarea class="chat-input" id="note-input" rows="1" placeholder="Message, link, or OTP…" aria-label="Write a message or paste a link"></textarea>
+          </div>
+          <button class="chat-send" id="note-send" type="submit" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </form>
+      </section>
     </main>
 
     <footer class="footer-note" id="footer-note" hidden>
@@ -1347,13 +1669,34 @@
   <script src="https://accounts.google.com/gsi/client" async></script>
   <script>
     const API = 'https://www.googleapis.com/drive/v3/files', FOLDER = 'application/vnd.google-apps.folder';
-    const ROOT = 'PhoneShare-App', LIFE = 48 * 3600e3, SHARE_CACHE = 'ps-share-v1';
+    const ROOT = 'PhoneShare-App', NOTES_FOLDER = 'Notes', LIFE = 48 * 3600e3, SHARE_CACHE = 'ps-share-v1';
     const $ = id => document.getElementById(id);
-    let token = null, client, busy = false, me = '', rootId = null, allGroups = [], activeFilter = 'all', pendingDelete = null;
+    let token = null, client, busy = false, me = '', rootId = null, notesFolderId = null;
+    let allGroups = [], allNotes = [], activeTab = 'files', activeFilter = 'all', pendingDelete = null;
     let activeXhr = null, uploadCanceled = false, lastFailedFiles = null, previewFile = null, previewObjUrl = null, previewText = '';
-    const previewCache = new Map(); // fileId -> { blob, text? }
+    const previewCache = new Map(); // fileId -> { blob }
+    const noteTextCache = new Map(); // fileId -> string
     const openFolders = new Set(); // folder IDs expanded by the user
     try { const s = JSON.parse(localStorage.getItem('ps2')); if (s && s.exp > Date.now()) token = s.t; } catch {}
+
+    function switchTab(tab, scrollChat = true) {
+      activeTab = tab;
+      const isFiles = tab === 'files';
+      $('tab-files').classList.toggle('active', isFiles);
+      $('tab-files').setAttribute('aria-selected', isFiles);
+      $('tab-notes').classList.toggle('active', !isFiles);
+      $('tab-notes').setAttribute('aria-selected', !isFiles);
+      $('files-panel').hidden = !isFiles;
+      $('notes-panel').hidden = isFiles;
+      if (!isFiles && scrollChat) {
+        requestAnimationFrame(() => {
+          const feed = $('chat-feed');
+          feed.scrollTop = feed.scrollHeight;
+        });
+      }
+    }
+    $('tab-files').onclick = () => switchTab('files');
+    $('tab-notes').onclick = () => switchTab('notes');
 
     function say(msg, tone = '') {
       const el = $('status');
@@ -1436,10 +1779,15 @@
     }
 
     function signOut() {
-      token = null; me = ''; rootId = null; allGroups = []; activeFilter = 'all'; lastFailedFiles = null;
+      token = null; me = ''; rootId = null; notesFolderId = null;
+      allGroups = []; allNotes = []; activeFilter = 'all'; lastFailedFiles = null;
       previewCache.clear();
+      noteTextCache.clear();
       $('list').textContent = '';
+      $('chat-feed').textContent = '';
       $('filters').hidden = true;
+      $('badge-files').hidden = true;
+      $('badge-notes').hidden = true;
       $('retry-upload').hidden = true;
       $('cancel-upload').hidden = true;
       say('');
@@ -1524,9 +1872,17 @@
       return `${dd}-${MONTHS[now.getMonth()]}-${now.getFullYear()}`;
     };
     const isDayFolder = name => /^\d{2}-[A-Za-z]+-\d{4}(?: \(\d+\))?$/.test(name) || /^\d{4}-\d\d-\d\d$/.test(name);
+    const isTrackedFolder = name => name === NOTES_FOLDER || isDayFolder(name);
     const days = async r => (await listFiles(`'${r}' in parents and mimeType='${FOLDER}' and trashed=false`))
-      .filter(d => isDayFolder(d.name))
+      .filter(d => isTrackedFolder(d.name))
       .sort((a, b) => Date.parse(b.createdTime) - Date.parse(a.createdTime));
+
+    async function ensureNotesFolder(r) {
+      if (notesFolderId) return notesFolderId;
+      const found = (await listFiles(`'${r}' in parents and mimeType='${FOLDER}' and trashed=false and name='${NOTES_FOLDER}'`));
+      notesFolderId = found[0]?.id || await makeFolder(NOTES_FOLDER, r);
+      return notesFolderId;
+    }
 
     function nextBatchFolderName(existing, baseName) {
       const names = new Set(existing.map(d => d.name));
@@ -1584,6 +1940,36 @@
       });
     }
 
+    async function sendChatNote(text) {
+      if (!text || busy) return;
+      busy = true;
+      $('note-send').disabled = true;
+      say('Sending message…');
+      try {
+        const r = await root();
+        const folderId = await ensureNotesFolder(r);
+        const file = makeNoteFile(text);
+        const start = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
+          method: 'POST', headers: { ...json, 'X-Upload-Content-Type': 'text/plain' },
+          body: JSON.stringify({ name: file.name, parents: [folderId] })
+        });
+        const res = await fetch(start.headers.get('Location'), { method: 'PUT', body: file });
+        if (!res.ok) throw Error('Failed to send note ' + res.status);
+        const created = await res.json();
+        if (created?.id) noteTextCache.set(created.id, text);
+        say('');
+      } catch (err) {
+        $('note-input').value = text;
+        say(err.message, 'error');
+      } finally {
+        busy = false;
+        $('note-send').disabled = false;
+        await refresh();
+        const feed = $('chat-feed');
+        feed.scrollTop = feed.scrollHeight;
+      }
+    }
+
     async function handleFiles(fileList) {
       const files = [...fileList];
       if (!files.length || busy) return;
@@ -1597,7 +1983,7 @@
       setProgress(2, files[0].name);
       try {
         const r = await root();
-        const existing = await days(r);
+        const existing = (await days(r)).filter(d => isDayFolder(d.name));
         const folderName = nextBatchFolderName(existing, today());
         const day = await makeFolder(folderName, r);
         for (let i = 0; i < files.length; i++) await upload(files[i], day, i, files.length);
@@ -1630,12 +2016,25 @@
       if (lastFailedFiles?.length) handleFiles(lastFailedFiles);
     };
 
+    const noteInput = $('note-input');
+    noteInput.addEventListener('input', () => {
+      noteInput.style.height = 'auto';
+      noteInput.style.height = Math.min(120, noteInput.scrollHeight) + 'px';
+    });
+    noteInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) {
+        e.preventDefault();
+        $('note-form').requestSubmit();
+      }
+    });
+
     $('note-form').onsubmit = e => {
       e.preventDefault();
-      const val = $('note-input').value.trim();
+      const val = noteInput.value.trim();
       if (!val || busy) return;
-      $('note-input').value = '';
-      handleFiles([makeNoteFile(val)]);
+      noteInput.value = '';
+      noteInput.style.height = 'auto';
+      sendChatNote(val);
     };
 
     $('pick').onchange = e => handleFiles(e.target.files);
@@ -1802,6 +2201,8 @@
       $('count-all').textContent = total;
       $('count-sent').textContent = sent;
       $('count-recv').textContent = recv;
+      $('badge-files').textContent = total;
+      $('badge-files').hidden = total === 0;
       $('filters').hidden = total === 0;
 
       const visibleGroups = [];
@@ -2061,47 +2462,72 @@
         else if (!$('modal').hidden) closeDeleteModal();
       }
     });
+    function openClearNotesModal() {
+      const ownedCount = allNotes.filter(f => f.ownedByMe).length;
+      const otherCount = allNotes.filter(f => !f.ownedByMe).length;
+      if (!ownedCount) return;
+      pendingDelete = 'ALL_NOTES';
+      $('modal-title').textContent = 'Clear your notes?';
+      $('modal-desc').textContent = otherCount > 0
+        ? `This will delete all ${ownedCount} message${ownedCount === 1 ? '' : 's'} you sent. ${otherCount} message${otherCount === 1 ? '' : 's'} sent by the other phone cannot be deleted by you.`
+        : `This will permanently delete all ${ownedCount} message${ownedCount === 1 ? '' : 's'} from Notes.`;
+      $('modal-confirm').textContent = 'Clear notes';
+      $('modal').hidden = false;
+      $('modal-confirm').focus();
+    }
+    $('delete-all-notes').onclick = openClearNotesModal;
+
     $('modal-confirm').onclick = async () => {
       const target = pendingDelete;
       closeDeleteModal();
       if (!target) return;
       if (target === 'ALL') {
-        await deleteAllOwned();
+        await deleteAllOwned(false);
+        return;
+      }
+      if (target === 'ALL_NOTES') {
+        await deleteAllOwned(true);
         return;
       }
       try {
         await api(`${API}/${target.id}`, { method: 'DELETE' });
         previewCache.delete(target.id);
-        say('Deleted ' + target.name);
+        noteTextCache.delete(target.id);
+        say('Deleted');
         refresh();
       } catch (e) {
         say(e.message, 'error');
       }
     };
 
-    async function deleteAllOwned() {
+    const isChatNoteFile = (f, folderName) =>
+      folderName === NOTES_FOLDER || /^(note|link)-\d{6}\.txt$/i.test(f.name);
+
+    async function deleteAllOwned(notesOnly = false) {
       if (busy) return;
       busy = true;
-      say('Deleting everything…');
+      say(notesOnly ? 'Clearing notes…' : 'Deleting everything…');
       let deleted = 0, kept = 0;
       try {
         const groups = await Promise.all((await days(await root())).map(async d =>
           ({ d, files: await listFiles(`'${d.id}' in parents and trashed=false`) })));
         for (const { d, files } of groups) {
-          for (const f of files) {
+          const targets = files.filter(f => notesOnly ? isChatNoteFile(f, d.name) : !isChatNoteFile(f, d.name));
+          for (const f of targets) {
             if (f.ownedByMe) {
               await api(`${API}/${f.id}`, { method: 'DELETE' }).catch(() => {});
               previewCache.delete(f.id);
+              noteTextCache.delete(f.id);
               deleted++;
             } else {
               kept++;
             }
           }
-          if (d.ownedByMe && files.every(f => f.ownedByMe)) {
+          if (!notesOnly && d.name !== NOTES_FOLDER && d.ownedByMe && files.every(f => f.ownedByMe && !isChatNoteFile(f, d.name))) {
             await api(`${API}/${d.id}`, { method: 'PATCH', headers: json, body: '{"trashed":true}' }).catch(() => {});
           }
         }
-        openFolders.clear();
+        if (!notesOnly) openFolders.clear();
         say(kept > 0
           ? `Deleted ${deleted} item${deleted === 1 ? '' : 's'} (${kept} owned by partner kept)`
           : `Deleted ${deleted} item${deleted === 1 ? '' : 's'}`, 'ok');
@@ -2113,6 +2539,125 @@
       }
     }
 
+    function appendLinkedText(container, text) {
+      const urlRe = /(https?:\/\/[^\s<]+)/g;
+      let last = 0, m;
+      while ((m = urlRe.exec(text)) !== null) {
+        if (m.index > last) container.append(document.createTextNode(text.slice(last, m.index)));
+        const a = document.createElement('a');
+        a.href = m[0];
+        a.textContent = m[0];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        container.append(a);
+        last = urlRe.lastIndex;
+      }
+      if (last < text.length) container.append(document.createTextNode(text.slice(last)));
+    }
+
+    function formatMsgDate(iso) {
+      const d = new Date(iso);
+      const t = new Date();
+      if (d.toDateString() === t.toDateString()) return 'Today';
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      if (d.toDateString() === y.toDateString()) return 'Yesterday';
+      return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatMsgTime(iso) {
+      return new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function renderNotes() {
+      const feed = $('chat-feed');
+      const frag = document.createDocumentFragment();
+      const count = allNotes.length;
+      const badge = $('badge-notes');
+      badge.textContent = count;
+      badge.hidden = count === 0;
+      $('notes-count-label').textContent = count ? `${count} ${count === 1 ? 'message' : 'messages'} · 48h` : 'Messages · 48h';
+      $('delete-all-notes').hidden = !allNotes.some(f => f.ownedByMe);
+
+      if (!count) {
+        const empty = el('div', 'chat-empty');
+        const title = el('strong', '', 'No messages yet');
+        empty.append(title, document.createTextNode('Send a link, OTP, or quick note below — both phones see it right away.'));
+        frag.append(empty);
+        feed.replaceChildren(frag);
+        return;
+      }
+
+      const wasAtBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+      let lastDate = '';
+
+      for (const f of allNotes) {
+        const dayStr = formatMsgDate(f.createdTime);
+        if (dayStr !== lastDate) {
+          lastDate = dayStr;
+          frag.append(el('div', 'chat-date', dayStr));
+        }
+
+        const row = el('div', 'bubble-row ' + (f.ownedByMe ? 'sent' : 'recv'));
+        const bubble = el('div', 'bubble');
+        const textEl = el('div', 'bubble-text');
+
+        if (noteTextCache.has(f.id)) {
+          appendLinkedText(textEl, noteTextCache.get(f.id));
+        } else {
+          textEl.classList.add('loading');
+          textEl.textContent = 'Loading…';
+          fetchFileBlob(f)
+            .then(b => b.text())
+            .then(txt => {
+              noteTextCache.set(f.id, txt);
+              textEl.classList.remove('loading');
+              textEl.textContent = '';
+              appendLinkedText(textEl, txt);
+              if (activeTab === 'notes' && wasAtBottom) feed.scrollTop = feed.scrollHeight;
+            })
+            .catch(() => {
+              textEl.textContent = 'Could not load message';
+            });
+        }
+
+        const foot = el('div', 'bubble-foot');
+        const copyBtn = el('button', 'bubble-act');
+        copyBtn.type = 'button';
+        copyBtn.title = 'Copy message';
+        copyBtn.setAttribute('aria-label', 'Copy message');
+        copyBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+        copyBtn.onclick = async () => {
+          try {
+            const txt = noteTextCache.has(f.id) ? noteTextCache.get(f.id) : await (await fetchFileBlob(f)).text();
+            noteTextCache.set(f.id, txt);
+            await navigator.clipboard.writeText(txt);
+            say('Copied to clipboard', 'ok');
+          } catch (e) {
+            say('Could not copy: ' + e.message, 'error');
+          }
+        };
+        foot.append(copyBtn);
+
+        if (f.ownedByMe) {
+          const delBtn = el('button', 'bubble-act del');
+          delBtn.type = 'button';
+          delBtn.title = 'Delete message';
+          delBtn.setAttribute('aria-label', 'Delete message');
+          delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+          delBtn.onclick = () => openDeleteModal(f);
+          foot.append(delBtn);
+        }
+
+        foot.append(el('span', 'bubble-time', formatMsgTime(f.createdTime)));
+        bubble.append(textEl, foot);
+        row.append(bubble);
+        frag.append(row);
+      }
+
+      feed.replaceChildren(frag);
+      if (activeTab === 'notes' && wasAtBottom) feed.scrollTop = feed.scrollHeight;
+    }
+
     async function refresh() {
       if (!token || busy) return;
       $('refresh').classList.add('spinning');
@@ -2120,17 +2665,28 @@
         const groups = await Promise.all((await days(await root())).map(async d =>
           ({ d, files: await listFiles(`'${d.id}' in parents and trashed=false`) })));
         allGroups = [];
+        allNotes = [];
         for (const { d, files } of groups) {
+          if (d.name === NOTES_FOLDER) notesFolderId = d.id;
           const expired = f => Date.now() - Date.parse(f.createdTime) > LIFE;
           const folderExpired = Date.now() - Date.parse(d.createdTime) > LIFE;
           // Only a file's owner can delete it
-          for (const f of files.filter(f => expired(f) && f.ownedByMe))
+          for (const f of files.filter(f => expired(f) && f.ownedByMe)) {
             await api(`${API}/${f.id}`, { method: 'DELETE' }).catch(() => {});
-          if (d.ownedByMe && folderExpired && files.every(f => expired(f) && f.ownedByMe))
+            noteTextCache.delete(f.id);
+            previewCache.delete(f.id);
+          }
+          if (d.name !== NOTES_FOLDER && d.ownedByMe && folderExpired && files.every(f => expired(f) && f.ownedByMe))
             await api(`${API}/${d.id}`, { method: 'PATCH', headers: json, body: '{"trashed":true}' }).catch(() => {});
-          allGroups.push({ d, active: files.filter(f => !expired(f)) });
+          const active = files.filter(f => !expired(f));
+          const notesHere = active.filter(f => isChatNoteFile(f, d.name));
+          const filesHere = active.filter(f => !isChatNoteFile(f, d.name));
+          if (notesHere.length) allNotes.push(...notesHere);
+          if (d.name !== NOTES_FOLDER && filesHere.length) allGroups.push({ d, active: filesHere });
         }
+        allNotes.sort((a, b) => Date.parse(a.createdTime) - Date.parse(b.createdTime));
         renderList();
+        renderNotes();
       } catch (e) {
         say(e.message, 'error');
       } finally {
