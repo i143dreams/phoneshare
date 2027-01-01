@@ -1,5 +1,5 @@
 // Network first, cached copy when offline + Web Share Target handler
-const APP_CACHE = 'ps-v7';
+const APP_CACHE = 'ps-v8';
 const SHARE_CACHE = 'ps-share-v1';
 
 self.addEventListener('activate', e => {
