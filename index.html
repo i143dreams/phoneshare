@@ -956,6 +956,30 @@
       color: var(--ink);
     }
 
+    .toolbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .delete-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .delete-all-btn:hover {
+      background: var(--danger-soft);
+    }
+
     /* Batch Download All button */
     .group-right {
       display: inline-flex;
@@ -1791,6 +1815,7 @@
       if (visibleGroups.length) {
         const toolbar = el('div', 'list-toolbar');
         toolbar.append(el('span', '', `${visibleGroups.length} ${visibleGroups.length === 1 ? 'folder' : 'folders'}`));
+        const toolbarActions = el('div', 'toolbar-actions');
         const allOpen = visibleGroups.every(g => openFolders.has(g.d.id));
         const toggleAll = el('button', 'expand-toggle', allOpen ? 'Collapse all' : 'Expand all');
         toggleAll.type = 'button';
@@ -1799,7 +1824,14 @@
           else visibleGroups.forEach(g => openFolders.add(g.d.id));
           renderList();
         };
-        toolbar.append(toggleAll);
+        toolbarActions.append(toggleAll);
+        if (sent > 0) {
+          const delAllBtn = el('button', 'delete-all-btn', 'Delete all');
+          delAllBtn.type = 'button';
+          delAllBtn.onclick = openDeleteAllModal;
+          toolbarActions.append(delAllBtn);
+        }
+        toolbar.append(toolbarActions);
         frag.append(toolbar);
       }
 
@@ -1995,7 +2027,23 @@
 
     function openDeleteModal(f) {
       pendingDelete = f;
+      $('modal-title').textContent = 'Delete file?';
       $('modal-desc').textContent = `This will permanently remove "${f.name}" from Google Drive for both phones.`;
+      $('modal-confirm').textContent = 'Delete';
+      $('modal').hidden = false;
+      $('modal-confirm').focus();
+    }
+
+    function openDeleteAllModal() {
+      const ownedCount = allGroups.reduce((n, g) => n + g.active.filter(f => f.ownedByMe).length, 0);
+      const otherCount = allGroups.reduce((n, g) => n + g.active.filter(f => !f.ownedByMe).length, 0);
+      if (!ownedCount) return;
+      pendingDelete = 'ALL';
+      $('modal-title').textContent = 'Delete everything?';
+      $('modal-desc').textContent = otherCount > 0
+        ? `This will permanently delete all ${ownedCount} file${ownedCount === 1 ? '' : 's'} you sent and clean up your empty folders. ${otherCount} file${otherCount === 1 ? '' : 's'} sent by the other phone cannot be deleted by you.`
+        : `This will permanently delete all ${ownedCount} file${ownedCount === 1 ? '' : 's'} and remove their folders from PhoneShare.`;
+      $('modal-confirm').textContent = 'Delete all';
       $('modal').hidden = false;
       $('modal-confirm').focus();
     }
@@ -2014,18 +2062,56 @@
       }
     });
     $('modal-confirm').onclick = async () => {
-      const f = pendingDelete;
+      const target = pendingDelete;
       closeDeleteModal();
-      if (!f) return;
+      if (!target) return;
+      if (target === 'ALL') {
+        await deleteAllOwned();
+        return;
+      }
       try {
-        await api(`${API}/${f.id}`, { method: 'DELETE' });
-        previewCache.delete(f.id);
-        say('Deleted ' + f.name);
+        await api(`${API}/${target.id}`, { method: 'DELETE' });
+        previewCache.delete(target.id);
+        say('Deleted ' + target.name);
         refresh();
       } catch (e) {
         say(e.message, 'error');
       }
     };
+
+    async function deleteAllOwned() {
+      if (busy) return;
+      busy = true;
+      say('Deleting everything…');
+      let deleted = 0, kept = 0;
+      try {
+        const groups = await Promise.all((await days(await root())).map(async d =>
+          ({ d, files: await listFiles(`'${d.id}' in parents and trashed=false`) })));
+        for (const { d, files } of groups) {
+          for (const f of files) {
+            if (f.ownedByMe) {
+              await api(`${API}/${f.id}`, { method: 'DELETE' }).catch(() => {});
+              previewCache.delete(f.id);
+              deleted++;
+            } else {
+              kept++;
+            }
+          }
+          if (d.ownedByMe && files.every(f => f.ownedByMe)) {
+            await api(`${API}/${d.id}`, { method: 'PATCH', headers: json, body: '{"trashed":true}' }).catch(() => {});
+          }
+        }
+        openFolders.clear();
+        say(kept > 0
+          ? `Deleted ${deleted} item${deleted === 1 ? '' : 's'} (${kept} owned by partner kept)`
+          : `Deleted ${deleted} item${deleted === 1 ? '' : 's'}`, 'ok');
+      } catch (e) {
+        say(e.message, 'error');
+      } finally {
+        busy = false;
+        refresh();
+      }
+    }
 
     async function refresh() {
       if (!token || busy) return;
