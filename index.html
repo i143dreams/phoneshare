@@ -743,6 +743,292 @@
       color: #fff;
     }
 
+    /* Quick Note / Link Composer */
+    .note-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 6px 6px 6px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+
+    .note-bar:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .note-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      padding: 6px 0;
+    }
+
+    .note-input::placeholder { color: var(--ink-muted); }
+
+    .note-send {
+      border: 0;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--surface);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s var(--ease), transform 0.12s var(--ease);
+    }
+
+    .note-send:hover { opacity: 0.9; }
+    .note-send:active { transform: scale(0.96); }
+    .note-send:disabled { opacity: 0.5; cursor: wait; }
+
+    /* Status actions (Cancel / Retry) */
+    .status-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-action {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .status-action:hover { background: var(--surface-subtle); }
+    .status-action.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.35); }
+    .status-action.danger:hover { background: var(--danger-soft); }
+
+    /* Batch Download All button */
+    .group-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .batch-dl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .batch-dl-btn:hover {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .batch-dl-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* Thumbnails in file cards */
+    .file-badge.has-thumb {
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .file-badge.has-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-dot {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(12, 22, 34, 0.34);
+      color: #fff;
+    }
+
+    .file-badge.txt { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
+    @media (prefers-color-scheme: dark) {
+      .file-badge.txt { color: #38bdf8; }
+    }
+
+    .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .btn-sec:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    /* Share-ready banner on auth screen */
+    .share-banner {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(244, 180, 0, 0.35);
+    }
+
+    /* Lightbox Preview Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 24, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+      animation: fadeIn 0.16s var(--ease);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+    }
+
+    .lightbox-body img,
+    .lightbox-body video {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #000;
+    }
+
+    .lightbox-note {
+      width: 100%;
+      max-width: 520px;
+      max-height: 100%;
+      overflow: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14.5px;
+      line-height: 1.55;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-loading {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .lightbox-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-btn.ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
     .footer-note {
       margin-top: auto;
       padding-top: 26px;
@@ -788,6 +1074,7 @@
 
     <!-- Sign-in View -->
     <section class="auth-wrap" id="auth-view">
+      <div class="share-banner" id="share-banner" hidden>Shared item ready — sign in to send it right away.</div>
       <div class="auth-card">
         <div class="auth-icon" aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -841,8 +1128,17 @@
         <div class="send-progress" id="progress"><div class="send-progress-fill" id="progress-fill"></div></div>
       </label>
 
+      <form class="note-bar" id="note-form" autocomplete="off">
+        <input class="note-input" id="note-input" type="text" placeholder="Paste a link, OTP, or quick note…" aria-label="Send a link or quick note">
+        <button class="note-send" id="note-send" type="submit">Send note</button>
+      </form>
+
       <div class="status-bar">
         <span class="status-msg" id="status" aria-live="polite"></span>
+        <span class="status-actions">
+          <button class="status-action danger" id="cancel-upload" type="button" hidden>Cancel</button>
+          <button class="status-action" id="retry-upload" type="button" hidden>Retry</button>
+        </span>
       </div>
 
       <div class="filters" id="filters" hidden role="tablist" aria-label="Filter files">
@@ -871,12 +1167,30 @@
     </div>
   </div>
 
+  <!-- Lightbox Preview Modal -->
+  <div class="lightbox-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <div class="lightbox-title" id="lightbox-title"></div>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body" id="lightbox-body"></div>
+    <div class="lightbox-foot">
+      <button class="lightbox-btn ghost" id="lightbox-copy" type="button" hidden>Copy text</button>
+      <button class="lightbox-btn" id="lightbox-dl" type="button">Download</button>
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script src="https://accounts.google.com/gsi/client" async></script>
   <script>
     const API = 'https://www.googleapis.com/drive/v3/files', FOLDER = 'application/vnd.google-apps.folder';
-    const ROOT = 'PhoneShare-App', LIFE = 48 * 3600e3, $ = id => document.getElementById(id);
+    const ROOT = 'PhoneShare-App', LIFE = 48 * 3600e3, SHARE_CACHE = 'ps-share-v1';
+    const $ = id => document.getElementById(id);
     let token = null, client, busy = false, me = '', rootId = null, allGroups = [], activeFilter = 'all', pendingDelete = null;
+    let activeXhr = null, uploadCanceled = false, lastFailedFiles = null, previewFile = null, previewObjUrl = null, previewText = '';
+    const previewCache = new Map(); // fileId -> { blob, text? }
     try { const s = JSON.parse(localStorage.getItem('ps2')); if (s && s.exp > Date.now()) token = s.t; } catch {}
 
     function say(msg, tone = '') {
@@ -893,6 +1207,7 @@
         $('send-title').textContent = 'Send files';
         $('send-sub').textContent = 'Tap to pick or drop here · auto-deletes in 48h';
         $('dropzone').classList.remove('busy');
+        $('cancel-upload').hidden = true;
         return;
       }
       bar.classList.add('active');
@@ -900,6 +1215,47 @@
       $('send-title').textContent = `Sending… ${Math.round(pct)}%`;
       if (label) $('send-sub').textContent = label;
       $('dropzone').classList.add('busy');
+      $('cancel-upload').hidden = false;
+      $('retry-upload').hidden = true;
+    }
+
+    async function hasQueuedShare() {
+      if (!('caches' in window)) return false;
+      try {
+        const cache = await caches.open(SHARE_CACHE);
+        return !!(await cache.match('/__share__/meta.json'));
+      } catch {
+        return false;
+      }
+    }
+
+    async function consumeSharedQueue() {
+      if (!token || busy || !('caches' in window)) return;
+      try {
+        const cache = await caches.open(SHARE_CACHE);
+        const metaRes = await cache.match('/__share__/meta.json');
+        if (!metaRes) return;
+        const meta = await metaRes.json();
+        const filesToSend = [];
+        for (const entry of meta.files || []) {
+          const res = await cache.match(entry.key);
+          if (res) {
+            const blob = await res.blob();
+            filesToSend.push(new File([blob], entry.name, { type: entry.type || blob.type }));
+          }
+        }
+        if (meta.text) {
+          filesToSend.push(makeNoteFile(meta.text));
+        }
+        // Clear queue before uploading so it won't re-trigger
+        const keys = await cache.keys();
+        await Promise.all(keys.map(k => cache.delete(k)));
+        if (location.search.includes('shared=')) {
+          history.replaceState(null, '', location.pathname);
+        }
+        $('share-banner').hidden = true;
+        if (filesToSend.length) handleFiles(filesToSend);
+      } catch {}
     }
 
     function show() {
@@ -910,16 +1266,20 @@
       $('auth-view').hidden = signedIn;
       if (signedIn) {
         showSkeleton();
-        refresh();
+        refresh().then(() => consumeSharedQueue());
       } else {
         $('user-label').textContent = '48-hour private drop';
+        hasQueuedShare().then(yes => { $('share-banner').hidden = !yes; });
       }
     }
 
     function signOut() {
-      token = null; me = ''; rootId = null; allGroups = []; activeFilter = 'all';
+      token = null; me = ''; rootId = null; allGroups = []; activeFilter = 'all'; lastFailedFiles = null;
+      previewCache.clear();
       $('list').textContent = '';
       $('filters').hidden = true;
+      $('retry-upload').hidden = true;
+      $('cancel-upload').hidden = true;
       say('');
       localStorage.removeItem('ps2');
       show();
@@ -954,7 +1314,7 @@
       do {
         const p = new URLSearchParams({
           q, pageSize: 1000, orderBy: 'createdTime desc',
-          fields: 'nextPageToken,files(id,name,mimeType,size,createdTime,ownedByMe)'
+          fields: 'nextPageToken,files(id,name,mimeType,size,createdTime,ownedByMe,thumbnailLink)'
         });
         if (page) p.set('pageToken', page);
         const d = await (await api(API + '?' + p)).json();
@@ -995,35 +1355,69 @@
       return rootId = id;
     }
 
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const today = () => {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${dd}-${MONTHS[now.getMonth()]}-${now.getFullYear()}`;
+    };
+    const isDayFolder = name => /^\d{2}-[A-Za-z]+-\d{4}(?: \(\d+\))?$/.test(name) || /^\d{4}-\d\d-\d\d$/.test(name);
     const days = async r => (await listFiles(`'${r}' in parents and mimeType='${FOLDER}' and trashed=false`))
-      .filter(d => /^\d{4}-\d\d-\d\d$/.test(d.name)).sort((a, b) => b.name.localeCompare(a.name));
-    const today = () => new Date().toLocaleDateString('en-CA');
+      .filter(d => isDayFolder(d.name))
+      .sort((a, b) => Date.parse(b.createdTime) - Date.parse(a.createdTime));
 
-    function formatDayLabel(iso) {
+    function nextBatchFolderName(existing, baseName) {
+      const names = new Set(existing.map(d => d.name));
+      if (!names.has(baseName)) return baseName;
+      let n = 2;
+      while (names.has(`${baseName} (${n})`)) n++;
+      return `${baseName} (${n})`;
+    }
+
+    function formatDayLabel(name) {
       const t = today();
-      if (iso === t) return 'Today';
-      const y = new Date(); y.setDate(y.getDate() - 1);
-      if (iso === y.toLocaleDateString('en-CA')) return 'Yesterday';
-      const [yy, mm, dd] = iso.split('-').map(Number);
-      return new Date(yy, mm - 1, dd).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      if (name === t) return `Today · ${name}`;
+      if (name.startsWith(t + ' (')) return `Today · ${name}`;
+      if (/^\d{4}-\d\d-\d\d$/.test(name)) {
+        const [yy, mm, dd] = name.split('-').map(Number);
+        return new Date(yy, mm - 1, dd).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+      return name;
+    }
+
+    function makeNoteFile(text) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const isUrl = /^https?:\/\/\S+$/i.test(text.trim());
+      const name = `${isUrl ? 'link' : 'note'}-${hh}${mm}${ss}.txt`;
+      return new File([text], name, { type: 'text/plain' });
     }
 
     async function upload(file, parent, idx, total) {
+      if (uploadCanceled) throw Error('Upload canceled');
       const type = file.type || 'application/octet-stream';
       const start = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
         method: 'POST', headers: { ...json, 'X-Upload-Content-Type': type },
         body: JSON.stringify({ name: file.name, parents: [parent] })
       });
+      if (uploadCanceled) throw Error('Upload canceled');
       await new Promise((ok, no) => {
         const x = new XMLHttpRequest();
+        activeXhr = x;
         x.open('PUT', start.headers.get('Location'));
         x.upload.onprogress = e => {
           const pct = e.total ? (e.loaded / e.total * 100) : 0;
           const label = total > 1 ? `File ${idx + 1} of ${total} · ${file.name}` : file.name;
           setProgress(pct, label);
         };
-        x.onload = () => x.status < 300 ? ok() : no(Error('Upload failed ' + x.status));
-        x.onerror = () => no(Error('Network lost during upload'));
+        x.onload = () => {
+          activeXhr = null;
+          x.status < 300 ? ok() : no(Error('Upload failed ' + x.status));
+        };
+        x.onerror = () => { activeXhr = null; no(Error('Network lost during upload')); };
+        x.onabort = () => { activeXhr = null; no(Error('Upload canceled')); };
         x.send(file);
       });
     }
@@ -1032,23 +1426,55 @@
       const files = [...fileList];
       if (!files.length || busy) return;
       busy = true;
+      uploadCanceled = false;
+      lastFailedFiles = null;
       $('pick').disabled = true;
+      $('note-send').disabled = true;
+      $('retry-upload').hidden = true;
       say('');
       setProgress(2, files[0].name);
       try {
-        const r = await root(), name = today();
-        const day = (await days(r)).find(d => d.name === name)?.id || await makeFolder(name, r);
+        const r = await root();
+        const existing = await days(r);
+        const folderName = nextBatchFolderName(existing, today());
+        const day = await makeFolder(folderName, r);
         for (let i = 0; i < files.length; i++) await upload(files[i], day, i, files.length);
-        say(files.length > 1 ? `Sent ${files.length} files` : 'Sent', 'ok');
+        say(files.length > 1 ? `Sent ${files.length} files to ${folderName}` : `Sent to ${folderName}`, 'ok');
       } catch (err) {
-        say(err.message, 'error');
+        if (uploadCanceled) {
+          say('Upload canceled');
+        } else {
+          lastFailedFiles = files;
+          $('retry-upload').hidden = false;
+          say(err.message, 'error');
+        }
       }
       busy = false;
+      activeXhr = null;
       $('pick').disabled = false;
+      $('note-send').disabled = false;
       $('pick').value = '';
       setProgress(null);
       refresh();
     }
+
+    $('cancel-upload').onclick = () => {
+      if (!busy) return;
+      uploadCanceled = true;
+      if (activeXhr) activeXhr.abort();
+    };
+
+    $('retry-upload').onclick = () => {
+      if (lastFailedFiles?.length) handleFiles(lastFailedFiles);
+    };
+
+    $('note-form').onsubmit = e => {
+      e.preventDefault();
+      const val = $('note-input').value.trim();
+      if (!val || busy) return;
+      $('note-input').value = '';
+      handleFiles([makeNoteFile(val)]);
+    };
 
     $('pick').onchange = e => handleFiles(e.target.files);
 
@@ -1080,6 +1506,11 @@
       return b + ' B';
     };
 
+    const isImage = f => (f.mimeType || '').startsWith('image/') || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name);
+    const isVideo = f => (f.mimeType || '').startsWith('video/') || /\.(mp4|mov|webm|mkv|avi)$/i.test(f.name);
+    const isNote = f => ((f.mimeType || '') === 'text/plain' || /\.txt$/i.test(f.name)) && (+f.size || 0) <= 64 * 1024;
+    const isPreviewable = f => isImage(f) || isVideo(f) || isNote(f);
+
     function fileKind(mime = '', name = '') {
       const n = name.toLowerCase();
       if (mime.startsWith('image/') || /\.(png|jpe?g|gif|webp|heic|svg)$/.test(n))
@@ -1090,6 +1521,8 @@
         return { cls: 'aud', svg: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' };
       if (mime === 'application/pdf' || /\.pdf$/.test(n))
         return { cls: 'pdf', svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' };
+      if (mime === 'text/plain' || /\.txt$/.test(n))
+        return { cls: 'txt', svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/>' };
       if (/\.(zip|rar|7z|tar|gz)$/.test(n))
         return { cls: 'zip', svg: '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>' };
       return { cls: '', svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' };
@@ -1106,6 +1539,91 @@
           </div>
         </div>`).join('');
     }
+
+    async function fetchFileBlob(f) {
+      if (previewCache.has(f.id)) return previewCache.get(f.id).blob;
+      const blob = await (await api(`${API}/${f.id}?alt=media`)).blob();
+      previewCache.set(f.id, { blob });
+      return blob;
+    }
+
+    async function copyNote(f, btn) {
+      const old = btn.textContent;
+      btn.disabled = true;
+      try {
+        const blob = await fetchFileBlob(f);
+        const text = await blob.text();
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        say('Copied to clipboard', 'ok');
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      } catch (e) {
+        say('Could not copy: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function openPreview(f) {
+      previewFile = f;
+      previewText = '';
+      if (previewObjUrl) { URL.revokeObjectURL(previewObjUrl); previewObjUrl = null; }
+      $('lightbox-title').textContent = f.name;
+      $('lightbox-copy').hidden = true;
+      const body = $('lightbox-body');
+      body.innerHTML = '<div class="lightbox-loading">Loading preview…</div>';
+      $('lightbox').hidden = false;
+      try {
+        const blob = await fetchFileBlob(f);
+        if (previewFile?.id !== f.id) return;
+        if (isImage(f)) {
+          previewObjUrl = URL.createObjectURL(blob);
+          const img = document.createElement('img');
+          img.src = previewObjUrl;
+          img.alt = f.name;
+          body.replaceChildren(img);
+        } else if (isVideo(f)) {
+          previewObjUrl = URL.createObjectURL(blob);
+          const vid = document.createElement('video');
+          vid.src = previewObjUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          body.replaceChildren(vid);
+        } else if (isNote(f)) {
+          previewText = await blob.text();
+          const box = el('div', 'lightbox-note', previewText);
+          body.replaceChildren(box);
+          $('lightbox-copy').hidden = false;
+        }
+      } catch (e) {
+        body.innerHTML = '';
+        body.append(el('div', 'lightbox-loading', 'Could not load preview: ' + e.message));
+      }
+    }
+
+    function closePreview() {
+      previewFile = null;
+      previewText = '';
+      $('lightbox').hidden = true;
+      $('lightbox-body').textContent = '';
+      if (previewObjUrl) { URL.revokeObjectURL(previewObjUrl); previewObjUrl = null; }
+    }
+
+    $('lightbox-close').onclick = closePreview;
+    $('lightbox').onclick = e => { if (e.target === $('lightbox')) closePreview(); };
+    $('lightbox-dl').onclick = () => { if (previewFile) download(previewFile); };
+    $('lightbox-copy').onclick = async () => {
+      if (!previewText) return;
+      try {
+        await navigator.clipboard.writeText(previewText);
+        say('Copied to clipboard', 'ok');
+        $('lightbox-copy').textContent = 'Copied!';
+        setTimeout(() => { $('lightbox-copy').textContent = 'Copy text'; }, 1500);
+      } catch (e) {
+        say('Could not copy: ' + e.message, 'error');
+      }
+    };
 
     function renderList() {
       const list = $('list'), frag = document.createDocumentFragment();
@@ -1128,7 +1646,16 @@
         if (!visible.length) continue;
 
         const head = el('div', 'group-head');
-        head.append(el('span', '', formatDayLabel(d.name)), el('span', '', visible.length + (visible.length === 1 ? ' file' : ' files')));
+        const right = el('div', 'group-right');
+        right.append(el('span', '', visible.length + (visible.length === 1 ? ' file' : ' files')));
+        if (visible.length >= 2) {
+          const batchBtn = el('button', 'batch-dl-btn');
+          batchBtn.type = 'button';
+          batchBtn.textContent = 'Download all';
+          batchBtn.onclick = () => downloadBatch(visible, batchBtn);
+          right.append(batchBtn);
+        }
+        head.append(el('span', '', formatDayLabel(d.name)), right);
         frag.append(head);
 
         for (const f of visible) {
@@ -1137,10 +1664,41 @@
           const top = el('div', 'file-top');
           const kind = fileKind(f.mimeType, f.name);
           const badge = el('div', 'file-badge ' + kind.cls);
-          badge.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${kind.svg}</svg>`;
+
+          if ((isImage(f) || isVideo(f)) && f.thumbnailLink) {
+            badge.classList.add('has-thumb');
+            const img = document.createElement('img');
+            img.src = f.thumbnailLink;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = () => {
+              badge.classList.remove('has-thumb');
+              badge.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${kind.svg}</svg>`;
+            };
+            badge.append(img);
+            if (isVideo(f)) {
+              const dot = el('div', 'play-dot');
+              dot.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+              badge.append(dot);
+            }
+            badge.title = 'Preview ' + f.name;
+            badge.onclick = () => openPreview(f);
+          } else {
+            badge.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${kind.svg}</svg>`;
+            if (isPreviewable(f)) {
+              badge.style.cursor = 'pointer';
+              badge.onclick = () => openPreview(f);
+            }
+          }
 
           const info = el('div', 'file-info');
-          info.append(el('div', 'file-name', f.name));
+          const nameEl = el('div', 'file-name', f.name);
+          if (isPreviewable(f)) {
+            nameEl.style.cursor = 'pointer';
+            nameEl.onclick = () => openPreview(f);
+          }
+          info.append(nameEl);
 
           const left = Math.max(0, LIFE - (Date.now() - Date.parse(f.createdTime)));
           const hrs = Math.ceil(left / 3600e3);
@@ -1164,6 +1722,18 @@
           track.append(fill);
 
           const actions = el('div', 'file-actions');
+          if (isNote(f)) {
+            const copyBtn = el('button', 'btn-sec', 'Copy');
+            copyBtn.type = 'button';
+            copyBtn.onclick = () => copyNote(f, copyBtn);
+            actions.append(copyBtn);
+          } else if (isPreviewable(f)) {
+            const prevBtn = el('button', 'btn-sec', 'Preview');
+            prevBtn.type = 'button';
+            prevBtn.onclick = () => openPreview(f);
+            actions.append(prevBtn);
+          }
+
           const dl = el('button', 'btn-dl');
           dl.type = 'button';
           dl.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download</span>';
@@ -1190,7 +1760,7 @@
         empty.innerHTML = '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>';
         empty.append(
           el('p', 'empty-title', total ? 'No matching files' : 'Nothing shared yet'),
-          el('p', 'empty-sub', total ? 'Switch filter to see all active files.' : 'Tap "Send files" on either phone to drop something here.')
+          el('p', 'empty-sub', total ? 'Switch filter to see all active files.' : 'Tap "Send files" or drop a quick note above.')
         );
         frag.append(empty);
       }
@@ -1224,13 +1794,19 @@
 
     $('modal-cancel').onclick = closeDeleteModal;
     $('modal').onclick = e => { if (e.target === $('modal')) closeDeleteModal(); };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) closeDeleteModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!$('lightbox').hidden) closePreview();
+        else if (!$('modal').hidden) closeDeleteModal();
+      }
+    });
     $('modal-confirm').onclick = async () => {
       const f = pendingDelete;
       closeDeleteModal();
       if (!f) return;
       try {
         await api(`${API}/${f.id}`, { method: 'DELETE' });
+        previewCache.delete(f.id);
         say('Deleted ' + f.name);
         refresh();
       } catch (e) {
@@ -1247,10 +1823,11 @@
         allGroups = [];
         for (const { d, files } of groups) {
           const expired = f => Date.now() - Date.parse(f.createdTime) > LIFE;
+          const folderExpired = Date.now() - Date.parse(d.createdTime) > LIFE;
           // Only a file's owner can delete it
           for (const f of files.filter(f => expired(f) && f.ownedByMe))
             await api(`${API}/${f.id}`, { method: 'DELETE' }).catch(() => {});
-          if (d.ownedByMe && d.name < today() && files.every(f => expired(f) && f.ownedByMe))
+          if (d.ownedByMe && folderExpired && files.every(f => expired(f) && f.ownedByMe))
             await api(`${API}/${d.id}`, { method: 'PATCH', headers: json, body: '{"trashed":true}' }).catch(() => {});
           allGroups.push({ d, active: files.filter(f => !expired(f)) });
         }
@@ -1262,21 +1839,38 @@
       }
     }
 
-    async function download(f, btn) {
+    async function download(f, btn, silent = false) {
       if (btn) btn.disabled = true;
-      say('Downloading ' + f.name + '…');
+      if (!silent) say('Downloading ' + f.name + '…');
       try {
-        const blob = await (await api(`${API}/${f.id}?alt=media`)).blob();
+        const blob = await fetchFileBlob(f);
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = f.name;
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-        say('Saved to your device', 'ok');
+        if (!silent) say('Saved to your device', 'ok');
       } catch (e) {
         say(e.message, 'error');
       } finally {
         if (btn) btn.disabled = false;
+      }
+    }
+
+    async function downloadBatch(files, btn) {
+      btn.disabled = true;
+      const old = btn.textContent;
+      try {
+        for (let i = 0; i < files.length; i++) {
+          btn.textContent = `${i + 1}/${files.length}…`;
+          say(`Downloading ${i + 1} of ${files.length}: ${files[i].name}…`);
+          await download(files[i], null, true);
+          await new Promise(r => setTimeout(r, 250));
+        }
+        say(`Downloaded ${files.length} files`, 'ok');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
       }
     }
 
