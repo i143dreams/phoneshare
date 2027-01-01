@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16324f">
+<title>PhoneShare</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#eef3f6;--card:#fff;--ink:#16324f;--mute:#546b80;--sun:#f4b400}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c29;--card:#182a3b;--ink:#e8f0f7;--mute:#9fb3c5}}
+body{margin:0 auto;max-width:560px;padding:calc(16px + env(safe-area-inset-top)) 16px 40px;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{margin:0 0 16px;font-size:28px}h2{font-size:18px;margin:24px 0 8px}
+button,.send{font:inherit;font-weight:600;border:1px solid var(--mute);border-radius:8px;padding:10px 14px;background:transparent;color:var(--ink);cursor:pointer}
+.send{display:block;text-align:center;background:var(--sun);border:0;color:#16324f;padding:20px;font-size:19px}
+.send input{position:absolute;opacity:0;width:1px}.send:focus-within{outline:3px solid var(--ink)}
+.row{background:var(--card);border-radius:8px;padding:12px;margin-bottom:8px}
+.name{overflow-wrap:anywhere;font-weight:600}.meta{color:var(--mute);font-size:14px;margin-bottom:8px}
+.life{height:4px;background:var(--sun);border-radius:2px;margin-bottom:10px}
+.row button{margin-right:8px}#status{min-height:24px;color:var(--mute)}[hidden]{display:none!important}
+</style></head><body>
+<h1>PhoneShare</h1>
+<button id="signin">Sign in with Google</button>
+<main id="app" hidden>
+  <label class="send">Send files<input id="pick" type="file" multiple></label>
+  <p id="status" aria-live="polite"></p>
+  <button id="refresh">Refresh</button> <button id="signout">Sign out</button>
+  <div id="list"></div>
+</main>
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+const API='https://www.googleapis.com/drive/v3/files', FOLDER='application/vnd.google-apps.folder';
+const ROOT='PhoneShare-App', LIFE=48*3600e3, $=id=>document.getElementById(id);
+let token=null, client, busy=false, me='', rootId=null;
+try{const s=JSON.parse(localStorage.getItem('ps2'));if(s&&s.exp>Date.now())token=s.t}catch{}
+
+const say=m=>$('status').textContent=m;
+function show(){$('app').hidden=!token;$('signin').hidden=!!token;if(token)refresh()}
+function signOut(){token=null;me='';rootId=null;$('list').textContent='';localStorage.removeItem('ps2');show()}
+$('signin').onclick=()=>{
+  if(!window.google)return alert('Google sign-in is still loading. Try again.');
+  client=client||google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,
+    scope:'https://www.googleapis.com/auth/drive',
+    callback:r=>{if(!r.access_token)return;token=r.access_token;
+      localStorage.setItem('ps2',JSON.stringify({t:token,exp:Date.now()+(r.expires_in-60)*1000}));show()}});
+  client.requestAccessToken({prompt:'select_account'});
+};
+$('signout').onclick=signOut;
+
+async function api(url,o={}){
+  const r=await fetch(url,{...o,headers:{...o.headers,Authorization:'Bearer '+token}});
+  if(r.status===401){signOut();throw Error('Please sign in again')}
+  if(!r.ok)throw Error('Drive error '+r.status);
+  return r;
+}
+const json={'Content-Type':'application/json'};
+async function listFiles(q){
+  let out=[],page='';
+  do{
+    const p=new URLSearchParams({q,pageSize:1000,orderBy:'createdTime desc',
+      fields:'nextPageToken,files(id,name,mimeType,size,createdTime,ownedByMe)'});
+    if(page)p.set('pageToken',page);
+    const d=await(await api(API+'?'+p)).json();
+    out=out.concat(d.files);page=d.nextPageToken;
+  }while(page);
+  return out;
+}
+async function makeFolder(name,parent){
+  const r=await api(API,{method:'POST',headers:json,
+    body:JSON.stringify({name,mimeType:FOLDER,parents:parent?[parent]:undefined})});
+  return (await r.json()).id;
+}
+async function root(){
+  if(rootId)return rootId;
+  const about=await(await api('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json();
+  me=about.user.emailAddress.toLowerCase();
+  const owner=OWNER_EMAIL.toLowerCase(),partner=PARTNER_EMAIL.toLowerCase();
+  if(me!==owner&&me!==partner)throw Error(me+' is not listed in config.js');
+  const found=await listFiles(`name='${ROOT}' and mimeType='${FOLDER}' and trashed=false and '${owner}' in owners`);
+  let id=found[0]?.id;
+  if(!id){
+    if(me!==owner)throw Error('Ask the folder owner to sign in first, then tap Refresh');
+    id=await makeFolder(ROOT);
+  }
+  if(me===owner){
+    const p=await(await api(`${API}/${id}/permissions?fields=permissions(emailAddress)`)).json();
+    if(!p.permissions.some(x=>x.emailAddress?.toLowerCase()===partner))
+      await api(`${API}/${id}/permissions`,{method:'POST',headers:json,
+        body:JSON.stringify({type:'user',role:'writer',emailAddress:partner})});
+  }
+  return rootId=id;
+}
+const days=async r=>(await listFiles(`'${r}' in parents and mimeType='${FOLDER}' and trashed=false`))
+  .filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.name)).sort((a,b)=>b.name.localeCompare(a.name));
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+async function upload(file,parent){
+  const type=file.type||'application/octet-stream';
+  const start=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',
+    {method:'POST',headers:{...json,'X-Upload-Content-Type':type},
+     body:JSON.stringify({name:file.name,parents:[parent]})});
+  await new Promise((ok,no)=>{
+    const x=new XMLHttpRequest();
+    x.open('PUT',start.headers.get('Location'));
+    x.upload.onprogress=e=>say(`Sending ${file.name}: ${Math.round(e.loaded/e.total*100)||0}%`);
+    x.onload=()=>x.status<300?ok():no(Error('Upload failed '+x.status));
+    x.onerror=()=>no(Error('Network lost during upload'));
+    x.send(file);
+  });
+}
+$('pick').onchange=async e=>{
+  const files=[...e.target.files];if(!files.length)return;
+  busy=true;e.target.disabled=true;
+  try{
+    const r=await root(),name=today();
+    const day=(await days(r)).find(d=>d.name===name)?.id||await makeFolder(name,r);
+    for(const f of files)await upload(f,day);
+    say('Sent');
+  }catch(err){say(err.message)}
+  busy=false;e.target.disabled=false;e.target.value='';refresh();
+};
+
+function el(tag,cls,text){const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n}
+const size=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.ceil(b/1e3)+' KB';
+
+async function refresh(){
+  if(!token||busy)return;
+  try{
+    const groups=await Promise.all((await days(await root())).map(async d=>
+      ({d,files:await listFiles(`'${d.id}' in parents and trashed=false`)})));
+    const list=$('list'),rows=document.createDocumentFragment();
+    let last;
+    for(const {d,files} of groups){
+      const expired=f=>Date.now()-Date.parse(f.createdTime)>LIFE;
+      // Only a file's owner can delete it
+      for(const f of files.filter(f=>expired(f)&&f.ownedByMe))
+        await api(`${API}/${f.id}`,{method:'DELETE'}).catch(()=>{});
+      if(d.ownedByMe&&d.name<today()&&files.every(f=>expired(f)&&f.ownedByMe))
+        await api(`${API}/${d.id}`,{method:'PATCH',headers:json,body:'{"trashed":true}'}).catch(()=>{});
+      for(const f of files.filter(f=>!expired(f))){
+        if(d.name!==last)rows.append(el('h2','',last=d.name));
+        const row=el('div','row'),left=LIFE-(Date.now()-Date.parse(f.createdTime));
+        const bar=el('div','life');bar.style.width=Math.min(100,left/LIFE*100)+'%';
+        const get=el('button','','Download');get.onclick=()=>download(f);
+        row.append(el('div','name',f.name),el('div','meta',`${f.ownedByMe?'Sent by you':'Received'}, ${size(+f.size||0)}, ${Math.ceil(left/3600e3)} hours left`),bar,get);
+        if(f.ownedByMe){
+          const del=el('button','','Delete');
+          del.onclick=async()=>{if(confirm('Delete '+f.name+'?')){
+            try{await api(`${API}/${f.id}`,{method:'DELETE'});refresh()}catch(e){say(e.message)}}};
+          row.append(del);
+        }
+        rows.append(row);
+      }
+    }
+    if(!last)rows.append(el('p','meta','No files yet. Tap "Send files" on either phone.'));
+    list.replaceChildren(rows);
+  }catch(e){say(e.message)}
+}
+async function download(f){
+  say('Downloading '+f.name+'…');
+  try{
+    const blob=await(await api(`${API}/${f.id}?alt=media`)).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    say('Saved to your phone');
+  }catch(e){say(e.message)}
+}
+$('refresh').onclick=refresh;
+document.onvisibilitychange=()=>{if(!document.hidden)refresh()};
+setInterval(()=>{if(!document.hidden)refresh()},30000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+show();
+</script></body></html>
