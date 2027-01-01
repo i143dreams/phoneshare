@@ -2970,7 +2970,20 @@
           delBtn.title = 'Delete message';
           delBtn.setAttribute('aria-label', 'Delete message');
           delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
-          delBtn.onclick = () => openDeleteModal(f);
+          delBtn.onclick = async () => {
+            delBtn.disabled = true;
+            try {
+              await api(`${API}/${f.id}`, { method: 'DELETE' });
+              previewCache.delete(f.id);
+              noteTextCache.delete(f.id);
+              allNotes = allNotes.filter(n => n.id !== f.id);
+              renderNotes();
+              say('Deleted');
+            } catch (e) {
+              delBtn.disabled = false;
+              say(e.message, 'error');
+            }
+          };
           foot.append(delBtn);
         }
 
