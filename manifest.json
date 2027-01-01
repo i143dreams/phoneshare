@@ -1,14 +1,16 @@
 {
+  "id": "./",
   "name": "PhoneShare",
   "short_name": "PhoneShare",
+  "description": "Private 48-hour file drop between two phones, powered by Google Drive.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#16324f",
   "theme_color": "#16324f",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ],
   "share_target": {
     "action": "./?share-target=1",
@@ -19,7 +21,21 @@
       "text": "text",
       "url": "url",
       "files": [
-        { "name": "files", "accept": ["*/*"] }
+        {
+          "name": "files",
+          "accept": [
+            "image/*",
+            "video/*",
+            "audio/*",
+            "application/pdf",
+            "text/*",
+            "application/zip",
+            ".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".svg",
+            ".mp4", ".mov", ".webm", ".mkv",
+            ".mp3", ".m4a", ".wav", ".ogg",
+            ".pdf", ".txt", ".csv", ".json", ".zip", ".rar", ".7z"
+          ]
+        }
       ]
     }
   }
