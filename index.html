@@ -79,7 +79,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -92,19 +94,21 @@
     .shell {
       max-width: 540px;
       margin: 0 auto;
-      min-height: 100dvh;
-      padding: calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+      height: 100dvh;
+      overflow: hidden;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
     }
 
     /* Header */
     .topbar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 4px 2px 18px;
+      padding: 4px 2px 14px;
     }
 
     .brand {
@@ -1245,8 +1249,31 @@
     /* Notes Chat View (WhatsApp-style) */
     #app {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+
+    .main-tabs,
+    .status-bar {
+      flex-shrink: 0;
+    }
+
+    #files-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding-bottom: 16px;
+    }
+
+    #files-panel .send-card,
+    #files-panel .filters {
+      flex-shrink: 0;
     }
 
     #notes-panel {
@@ -1254,9 +1281,11 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
 
     .chat-toolbar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1271,16 +1300,17 @@
 
     .chat-feed {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      min-height: 260px;
       padding: 12px 10px 16px;
       border-radius: var(--radius-lg);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       overflow-y: auto;
-      max-height: calc(100dvh - 280px);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
     }
 
     .chat-date {
@@ -1406,12 +1436,11 @@
     }
 
     .chat-composer {
+      flex-shrink: 0;
       display: flex;
       align-items: flex-end;
       gap: 8px;
       margin-top: 10px;
-      position: sticky;
-      bottom: calc(10px + env(safe-area-inset-bottom));
     }
 
     .chat-input-wrap {
@@ -1505,7 +1534,6 @@
         </div>
         <div>
           <h1 class="brand-name">PhoneShare</h1>
-          <span class="brand-sub" id="user-label">48-hour private drop</span>
         </div>
       </div>
       <div class="top-actions" id="top-actions" hidden>
@@ -1598,7 +1626,7 @@
           </div>
           <div class="send-copy">
             <div class="send-title" id="send-title">Send files</div>
-            <div class="send-sub" id="send-sub">Tap to pick · auto-deletes in 48h</div>
+            <div class="send-sub" id="send-sub" hidden></div>
           </div>
           <input id="pick" type="file" multiple>
           <div class="send-progress" id="progress"><div class="send-progress-fill" id="progress-fill"></div></div>
@@ -1694,6 +1722,35 @@
     $('tab-files').onclick = () => switchTab('files');
     $('tab-notes').onclick = () => switchTab('notes');
 
+    // Swipe horizontally on empty/non-interactive area to switch between Files and Notes
+    (() => {
+      const app = $('app');
+      let startX = 0, startY = 0, tracking = false;
+      app.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1 || !$('modal').hidden || !$('lightbox').hidden) {
+          tracking = false;
+          return;
+        }
+        const t = e.target;
+        if (t && t.closest('input,textarea,button,a,select,.send-card,.folder-card,.file-card,.bubble')) {
+          tracking = false;
+          return;
+        }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      app.addEventListener('touchend', e => {
+        if (!tracking || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (dx < 0 && activeTab === 'files') switchTab('notes');
+        else if (dx > 0 && activeTab === 'notes') switchTab('files');
+      }, { passive: true });
+    })();
+
     function say(msg, tone = '') {
       const el = $('status');
       el.textContent = msg;
@@ -1706,7 +1763,8 @@
         bar.classList.remove('active');
         fill.style.width = '0%';
         $('send-title').textContent = 'Send files';
-        $('send-sub').textContent = 'Tap to pick · auto-deletes in 48h';
+        $('send-sub').textContent = '';
+        $('send-sub').hidden = true;
         $('dropzone').classList.remove('busy');
         $('cancel-upload').hidden = true;
         return;
@@ -1714,7 +1772,10 @@
       bar.classList.add('active');
       fill.style.width = Math.max(2, Math.min(100, pct)) + '%';
       $('send-title').textContent = `Sending… ${Math.round(pct)}%`;
-      if (label) $('send-sub').textContent = label;
+      if (label) {
+        $('send-sub').textContent = label;
+        $('send-sub').hidden = false;
+      }
       $('dropzone').classList.add('busy');
       $('cancel-upload').hidden = false;
       $('retry-upload').hidden = true;
@@ -1768,7 +1829,6 @@
         showSkeleton();
         refresh().then(() => consumeSharedQueue());
       } else {
-        $('user-label').textContent = '48-hour private drop';
         hasQueuedShare().then(yes => { $('share-banner').hidden = !yes; });
       }
     }
