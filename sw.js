@@ -5,7 +5,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(r).then(res => {
       const copy = res.clone();
-      caches.open('ps-v1').then(c => c.put(r, copy));
+      caches.open('ps-v2').then(c => c.put(r, copy));
       return res;
     }).catch(() => caches.match(r))
   );
