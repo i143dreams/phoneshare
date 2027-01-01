@@ -626,6 +626,113 @@
 
     .btn-del:active { transform: scale(0.93); }
 
+    .btn-share {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.12s var(--ease);
+      padding: 0;
+    }
+
+    .btn-share:hover {
+      background: var(--recv-soft);
+      color: var(--recv);
+      border-color: var(--border-strong);
+    }
+
+    .btn-share:active { transform: scale(0.93); }
+
+    .folder-share-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .folder-share-btn:hover {
+      background: var(--recv-soft);
+      color: var(--recv);
+      border-color: var(--border-strong);
+    }
+
+    .share-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .share-status-pill.public {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .share-status-pill.public { color: #34d399; }
+    }
+
+    .share-link-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      margin-bottom: 14px;
+    }
+
+    .share-link-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+    }
+
+    .modal-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .modal-btn.primary:hover { background: var(--accent-hover); }
+
+    .modal-btn.link-danger {
+      background: transparent;
+      border-color: transparent;
+      color: var(--danger);
+      padding-left: 6px;
+      padding-right: 6px;
+      margin-right: auto;
+      font-size: 12.5px;
+    }
+
+    .modal-btn.link-danger:hover { background: var(--danger-soft); }
+
     /* Empty State */
     .empty {
       margin-top: 22px;
@@ -1674,6 +1781,25 @@
     </div>
   </div>
 
+  <!-- Share with Anyone Modal -->
+  <div class="modal-backdrop" id="share-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <h3 id="share-modal-title">Share with anyone</h3>
+      <p id="share-modal-desc"></p>
+      <div class="share-status-pill" id="share-status-pill">Checking access…</div>
+      <div class="share-link-box" id="share-link-box" hidden>
+        <input class="share-link-input" id="share-link-input" type="text" readonly aria-label="Public share link">
+        <button class="modal-btn" id="share-copy-btn" type="button" style="padding:6px 10px;font-size:12px">Copy</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn link-danger" id="share-revoke-btn" type="button" hidden>Turn off</button>
+        <button class="modal-btn" id="share-close-btn" type="button">Close</button>
+        <button class="modal-btn primary" id="share-enable-btn" type="button">Create link</button>
+        <button class="modal-btn primary" id="share-native-btn" type="button" hidden>Share</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox Preview Modal -->
   <div class="lightbox-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="lightbox-head">
@@ -1727,7 +1853,7 @@
       const app = $('app');
       let startX = 0, startY = 0, tracking = false;
       app.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1 || !$('modal').hidden || !$('lightbox').hidden) {
+        if (e.touches.length !== 1 || !$('modal').hidden || !$('share-modal').hidden || !$('lightbox').hidden) {
           tracking = false;
           return;
         }
@@ -2242,6 +2368,7 @@
 
     const FOLDER_CLOSED_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>';
     const FOLDER_OPEN_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11z"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+    const SHARE_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 
     function renderList() {
       const list = $('list'), frag = document.createDocumentFragment();
@@ -2328,6 +2455,18 @@
             downloadBatch(visible, batchBtn);
           };
           fRight.append(batchBtn);
+        }
+        if (d.ownedByMe) {
+          const fShare = el('button', 'folder-share-btn');
+          fShare.type = 'button';
+          fShare.title = 'Share folder with anyone';
+          fShare.setAttribute('aria-label', 'Share folder ' + d.name + ' with anyone');
+          fShare.innerHTML = SHARE_ICON_SVG;
+          fShare.onclick = e => {
+            e.stopPropagation();
+            openShareModal(d, true);
+          };
+          fRight.append(fShare);
         }
         const chev = el('div', 'folder-chevron');
         chev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
@@ -2438,6 +2577,14 @@
           actions.append(dl);
 
           if (f.ownedByMe) {
+            const shareBtn = el('button', 'btn-share');
+            shareBtn.type = 'button';
+            shareBtn.title = 'Share ' + f.name + ' with anyone';
+            shareBtn.setAttribute('aria-label', 'Share ' + f.name + ' with anyone');
+            shareBtn.innerHTML = SHARE_ICON_SVG;
+            shareBtn.onclick = () => openShareModal(f, false);
+            actions.append(shareBtn);
+
             const del = el('button', 'btn-del');
             del.type = 'button';
             del.title = 'Delete ' + f.name;
@@ -2513,9 +2660,134 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (!$('lightbox').hidden) closePreview();
+        else if (!$('share-modal').hidden) closeShareModal();
         else if (!$('modal').hidden) closeDeleteModal();
       }
     });
+
+    // Share with anyone (public viewer link) modal
+    let shareTarget = null, shareIsFolder = false, shareUrl = '';
+    const driveUrl = (id, isFolder) => isFolder
+      ? `https://drive.google.com/drive/folders/${id}`
+      : `https://drive.google.com/file/d/${id}/view`;
+
+    function setShareState(isPublic, url = '') {
+      shareUrl = url;
+      const pill = $('share-status-pill');
+      if (isPublic) {
+        pill.className = 'share-status-pill public';
+        pill.textContent = 'Anyone with the link can view';
+        $('share-link-input').value = url;
+        $('share-link-box').hidden = false;
+        $('share-enable-btn').hidden = true;
+        $('share-revoke-btn').hidden = false;
+        $('share-native-btn').hidden = !navigator.share;
+      } else {
+        pill.className = 'share-status-pill';
+        pill.textContent = 'Private · only you & partner';
+        $('share-link-box').hidden = true;
+        $('share-enable-btn').hidden = false;
+        $('share-enable-btn').disabled = false;
+        $('share-enable-btn').textContent = 'Create link';
+        $('share-revoke-btn').hidden = true;
+        $('share-native-btn').hidden = true;
+      }
+    }
+
+    async function openShareModal(item, isFolder) {
+      shareTarget = item;
+      shareIsFolder = isFolder;
+      shareUrl = '';
+      $('share-modal-title').textContent = isFolder ? 'Share folder with anyone' : 'Share file with anyone';
+      $('share-modal-desc').textContent = isFolder
+        ? `Let anyone with the link view everything inside "${item.name}".`
+        : `Let anyone with the link view "${item.name}".`;
+      $('share-status-pill').className = 'share-status-pill';
+      $('share-status-pill').textContent = 'Checking access…';
+      $('share-link-box').hidden = true;
+      $('share-enable-btn').hidden = true;
+      $('share-revoke-btn').hidden = true;
+      $('share-native-btn').hidden = true;
+      $('share-modal').hidden = false;
+
+      try {
+        const res = await (await api(`${API}/${item.id}/permissions?fields=permissions(id,type,role)`)).json();
+        const isPublic = (res.permissions || []).some(p => p.type === 'anyone');
+        setShareState(isPublic, isPublic ? driveUrl(item.id, isFolder) : '');
+      } catch (e) {
+        $('share-status-pill').textContent = 'Could not check access';
+        say(e.message, 'error');
+      }
+    }
+
+    function closeShareModal() {
+      shareTarget = null;
+      shareUrl = '';
+      $('share-modal').hidden = true;
+    }
+
+    $('share-close-btn').onclick = closeShareModal;
+    $('share-modal').onclick = e => { if (e.target === $('share-modal')) closeShareModal(); };
+
+    $('share-enable-btn').onclick = async () => {
+      if (!shareTarget) return;
+      const btn = $('share-enable-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating…';
+      try {
+        await api(`${API}/${shareTarget.id}/permissions`, {
+          method: 'POST',
+          headers: json,
+          body: JSON.stringify({ type: 'anyone', role: 'reader' })
+        });
+        const url = driveUrl(shareTarget.id, shareIsFolder);
+        setShareState(true, url);
+        try {
+          await navigator.clipboard.writeText(url);
+          say('Public link copied', 'ok');
+        } catch {
+          say('Public link ready', 'ok');
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = 'Create link';
+        say(e.message, 'error');
+      }
+    };
+
+    $('share-copy-btn').onclick = async () => {
+      if (!shareUrl) return;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        $('share-copy-btn').textContent = 'Copied!';
+        say('Public link copied', 'ok');
+        setTimeout(() => { $('share-copy-btn').textContent = 'Copy'; }, 1500);
+      } catch (e) {
+        say('Could not copy: ' + e.message, 'error');
+      }
+    };
+
+    $('share-native-btn').onclick = async () => {
+      if (!shareUrl || !navigator.share) return;
+      try {
+        await navigator.share({ title: shareTarget?.name || 'PhoneShare', url: shareUrl });
+      } catch {}
+    };
+
+    $('share-revoke-btn').onclick = async () => {
+      if (!shareTarget) return;
+      const btn = $('share-revoke-btn');
+      btn.disabled = true;
+      try {
+        await api(`${API}/${shareTarget.id}/permissions/anyoneWithLink`, { method: 'DELETE' });
+        setShareState(false);
+        say('Public link turned off', 'ok');
+      } catch (e) {
+        say(e.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    };
     function openClearNotesModal() {
       const ownedCount = allNotes.filter(f => f.ownedByMe).length;
       const otherCount = allNotes.filter(f => !f.ownedByMe).length;
